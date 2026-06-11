@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and run the ColdReachBench pilot against the OpenAI Responses API."""
+"""Prepare and run the ColdReadBench pilot against the OpenAI Responses API."""
 
 from __future__ import annotations
 
@@ -191,7 +191,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--input",
-        help=f"Input JSON file. Defaults to env COLDREACH_INPUT or {DEFAULT_INPUT}.",
+        help=f"Input JSON file. Defaults to env COLDREAD_INPUT or {DEFAULT_INPUT}.",
     )
     parser.add_argument(
         "--model",
@@ -209,7 +209,7 @@ def main() -> int:
         "--temperature",
         type=float,
         help=(
-            "Optional override. Defaults to env COLDREACH_TEMPERATURE. "
+            "Optional override. Defaults to env COLDREAD_TEMPERATURE. "
             "Omit both to use the selected config value."
         ),
     )
@@ -217,14 +217,14 @@ def main() -> int:
         "--max-output-tokens",
         type=int,
         help=(
-            "Optional override. Defaults to env COLDREACH_MAX_OUTPUT_TOKENS. "
+            "Optional override. Defaults to env COLDREAD_MAX_OUTPUT_TOKENS. "
             "Omit both to use the selected config value."
         ),
     )
     parser.add_argument(
         "--reasoning-effort",
         help=(
-            "Optional override. Defaults to env COLDREACH_REASONING_EFFORT. "
+            "Optional override. Defaults to env COLDREAD_REASONING_EFFORT. "
             "Omit both to use the selected config value."
         ),
     )
@@ -232,18 +232,18 @@ def main() -> int:
         "--reasoning-summary",
         help=(
             "Optional summary setting, such as auto. Defaults to env "
-            "COLDREACH_REASONING_SUMMARY. Omit both to use the selected config value."
+            "COLDREAD_REASONING_SUMMARY. Omit both to use the selected config value."
         ),
     )
     parser.add_argument(
         "--limit",
         type=int,
-        help="Run only the first N samples. Defaults to env COLDREACH_LIMIT.",
+        help="Run only the first N samples. Defaults to env COLDREAD_LIMIT.",
     )
     parser.add_argument(
         "--sleep",
         type=float,
-        help=f"Seconds between calls. Defaults to env COLDREACH_SLEEP or {DEFAULT_SLEEP}.",
+        help=f"Seconds between calls. Defaults to env COLDREAD_SLEEP or {DEFAULT_SLEEP}.",
     )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -252,38 +252,38 @@ def main() -> int:
     load_dotenv(repo_root / ".env")
     load_dotenv(repo_root / ".env.local")
 
-    config_name = args.config or env_value("COLDREACH_RUN_CONFIG", DEFAULT_RUN_CONFIG)
+    config_name = args.config or env_value("COLDREAD_RUN_CONFIG", DEFAULT_RUN_CONFIG)
     run_config = get_run_config(config_name or DEFAULT_RUN_CONFIG)
-    input_path = args.input or env_value("COLDREACH_INPUT", DEFAULT_INPUT)
+    input_path = args.input or env_value("COLDREAD_INPUT", DEFAULT_INPUT)
     provider = run_config.provider
-    model = args.model or env_value("COLDREACH_MODEL", run_config.model)
+    model = args.model or env_value("COLDREAD_MODEL", run_config.model)
     prompt_tiers_value = (
         args.prompt_tiers
-        or env_value("COLDREACH_PROMPT_TIERS")
+        or env_value("COLDREAD_PROMPT_TIERS")
         or ",".join(run_config.prompt_tiers)
     )
-    surface = args.surface or env_value("COLDREACH_SURFACE", run_config.surface)
+    surface = args.surface or env_value("COLDREAD_SURFACE", run_config.surface)
     temperature = (
         args.temperature
         if args.temperature is not None
-        else env_float("COLDREACH_TEMPERATURE", run_config.temperature)
+        else env_float("COLDREAD_TEMPERATURE", run_config.temperature)
     )
     max_output_tokens = (
         args.max_output_tokens
         if args.max_output_tokens is not None
-        else env_int("COLDREACH_MAX_OUTPUT_TOKENS", run_config.max_output_tokens)
+        else env_int("COLDREAD_MAX_OUTPUT_TOKENS", run_config.max_output_tokens)
     )
     reasoning_effort = args.reasoning_effort or env_value(
-        "COLDREACH_REASONING_EFFORT", run_config.reasoning_effort
+        "COLDREAD_REASONING_EFFORT", run_config.reasoning_effort
     )
     reasoning_summary = args.reasoning_summary or env_value(
-        "COLDREACH_REASONING_SUMMARY", run_config.reasoning_summary
+        "COLDREAD_REASONING_SUMMARY", run_config.reasoning_summary
     )
-    limit = args.limit if args.limit is not None else env_int("COLDREACH_LIMIT")
+    limit = args.limit if args.limit is not None else env_int("COLDREAD_LIMIT")
     sleep = (
         args.sleep
         if args.sleep is not None
-        else env_float("COLDREACH_SLEEP", DEFAULT_SLEEP)
+        else env_float("COLDREAD_SLEEP", DEFAULT_SLEEP)
     )
     if sleep is None:
         sleep = DEFAULT_SLEEP

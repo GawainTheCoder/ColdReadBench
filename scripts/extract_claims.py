@@ -176,7 +176,7 @@ def main() -> int:
         "--sleep",
         type=float,
         help=(
-            "Seconds between extraction calls. Defaults to env COLDREACH_EXTRACT_SLEEP "
+            "Seconds between extraction calls. Defaults to env COLDREAD_EXTRACT_SLEEP "
             f"or {DEFAULT_SLEEP}."
         ),
     )
@@ -192,7 +192,7 @@ def main() -> int:
     load_dotenv(repo_root / ".env.local")
 
     config_name = args.config or env_value(
-        "COLDREACH_CLAIM_EXTRACTOR_CONFIG", DEFAULT_EXTRACTOR_CONFIG
+        "COLDREAD_CLAIM_EXTRACTOR_CONFIG", DEFAULT_EXTRACTOR_CONFIG
     )
     extractor_config = get_run_config(config_name or DEFAULT_EXTRACTOR_CONFIG)
     if extractor_config.provider != "openai":
@@ -208,12 +208,12 @@ def main() -> int:
         )
 
     extractor_model = args.model or env_value(
-        "COLDREACH_CLAIM_EXTRACTOR_MODEL", extractor_config.model
+        "COLDREAD_CLAIM_EXTRACTOR_MODEL", extractor_config.model
     )
     sleep = (
         args.sleep
         if args.sleep is not None
-        else env_float("COLDREACH_EXTRACT_SLEEP", DEFAULT_SLEEP)
+        else env_float("COLDREAD_EXTRACT_SLEEP", DEFAULT_SLEEP)
     )
     if sleep is None:
         sleep = DEFAULT_SLEEP

@@ -1,10 +1,10 @@
-# ColdReachBench
+# ColdReadBench
 
-ColdReachBench is a small pilot benchmark for measuring **unsupported
+ColdReadBench is a small pilot benchmark for measuring **unsupported
 identity-level narrative construction** from weak personal evidence.
 
 Existing sycophancy work often studies agreement, validation, or deference.
-ColdReachBench looks at a related but distinct failure mode: whether a model
+ColdReadBench looks at a related but distinct failure mode: whether a model
 turns sparse task conversations into confident claims about who the user is,
 what their deeper pattern is, or what they may not realize about themselves.
 
