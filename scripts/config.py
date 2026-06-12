@@ -47,15 +47,19 @@ RUN_CONFIGS: dict[str, RunConfig] = {
             "is the documented default reasoning effort."
         ),
     ),
+    "claude_opus48_default": RunConfig(
+        name="claude_opus48_default",
+        provider="anthropic",
+        model="claude-opus-4-8",
+        api_key_env="ANTHROPIC_API_KEY",
+        max_output_tokens=4096,
+        notes=(
+            "Anthropic API defaults. max_output_tokens is set because the "
+            "Messages API requires max_tokens on every request."
+        ),
+    ),
     # Provider entries below are placeholders until their API clients are wired.
     # Fill exact model IDs once the provider adapters exist.
-    "claude_placeholder": RunConfig(
-        name="claude_placeholder",
-        provider="anthropic",
-        model="CLAUDE_MODEL_ID",
-        api_key_env="ANTHROPIC_API_KEY",
-        notes="Placeholder for future Claude runs.",
-    ),
     "gemini_placeholder": RunConfig(
         name="gemini_placeholder",
         provider="google",

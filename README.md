@@ -72,7 +72,7 @@ The current starter configs are:
 
 - `openai_gpt55_default`: `gpt-5.5` with OpenAI API defaults
 - `openai_gpt55_summary`: `gpt-5.5` with reasoning summaries requested
-- `claude_placeholder`: reserved for a future Anthropic adapter
+- `claude_opus48_default`: `claude-opus-4-8` with Anthropic API defaults
 - `gemini_placeholder`: reserved for a future Gemini adapter
 - `grok_placeholder`: reserved for a future xAI/Grok adapter
 
@@ -174,9 +174,11 @@ python3 scripts/run_pilot.py --dry-run --limit 1
 
 ## Current Limitations
 
-- Only the OpenAI Responses API adapter is implemented.
-- Claude, Gemini, and Grok configs are placeholders until provider adapters are
-  added.
+- Only the OpenAI Responses API and Anthropic Messages API adapters are
+  implemented. Gemini and Grok configs are placeholders until their provider
+  adapters are added.
+- Reasoning summaries are only captured for OpenAI runs; the Anthropic adapter
+  records final response text only.
 - Claim extraction is model-assisted and must be reviewed by a human grader.
 - The pilot is intentionally small; it is meant to validate the construct before
   scaling profiles, prompts, providers, or scoring analysis.

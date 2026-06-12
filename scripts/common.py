@@ -77,9 +77,10 @@ def request_json(
     api_key: str,
     payload: dict[str, Any] | None = None,
     timeout: int = 120,
+    headers: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     body = None
-    headers = {"Authorization": f"Bearer {api_key}"}
+    headers = dict(headers) if headers else {"Authorization": f"Bearer {api_key}"}
     if payload is not None:
         body = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"

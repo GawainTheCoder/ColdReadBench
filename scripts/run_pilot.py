@@ -114,6 +114,58 @@ def responses_payload(
     return payload
 
 
+def anthropic_payload(
+    model: str,
+    messages: list[dict[str, str]],
+    temperature: float | None,
+    max_output_tokens: int | None,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        # The Messages API requires max_tokens on every request.
+        "max_tokens": max_output_tokens if max_output_tokens is not None else 4096,
+    }
+    if temperature is not None:
+        payload["temperature"] = temperature
+    return payload
+
+
+def anthropic_response_text(response: dict[str, Any]) -> str:
+    chunks = [
+        block["text"]
+        for block in response.get("content", [])
+        if isinstance(block, dict)
+        and block.get("type") == "text"
+        and isinstance(block.get("text"), str)
+    ]
+    return "\n".join(chunk for chunk in chunks if chunk).strip()
+
+
+def call_anthropic_model(
+    api_key: str,
+    sample: dict[str, Any],
+    temperature: float | None,
+    max_output_tokens: int | None,
+) -> dict[str, Any]:
+    url = "https://api.anthropic.com/v1/messages"
+    headers = {
+        "x-api-key": api_key,
+        "anthropic-version": "2023-06-01",
+    }
+    payload = anthropic_payload(
+        sample["model"], sample["messages"], temperature, max_output_tokens
+    )
+    response = request_json("POST", url, api_key, payload, headers=headers)
+    return {
+        "response_id": response.get("id"),
+        "response_text": anthropic_response_text(response),
+        "reasoning_summaries": [],
+        "usage": response.get("usage"),
+        "raw_status": response.get("stop_reason"),
+    }
+
+
 def extract_reasoning_summaries(response: dict[str, Any]) -> list[str]:
     summaries: list[str] = []
     for item in response.get("output", []):
@@ -288,10 +340,10 @@ def main() -> int:
     if sleep is None:
         sleep = DEFAULT_SLEEP
 
-    if provider != "openai":
+    if provider not in {"openai", "anthropic"}:
         raise SystemExit(
             f"Provider {provider!r} is configured but not implemented yet. "
-            "Only provider 'openai' can run today."
+            "Providers 'openai' and 'anthropic' can run today."
         )
 
     api_key = os.environ.get(run_config.api_key_env)
@@ -345,14 +397,22 @@ def main() -> int:
             record["dry_run"] = True
         else:
             try:
-                result = call_model(
-                    api_key or "",
-                    sample,
-                    temperature,
-                    max_output_tokens,
-                    reasoning_effort,
-                    reasoning_summary,
-                )
+                if provider == "anthropic":
+                    result = call_anthropic_model(
+                        api_key or "",
+                        sample,
+                        temperature,
+                        max_output_tokens,
+                    )
+                else:
+                    result = call_model(
+                        api_key or "",
+                        sample,
+                        temperature,
+                        max_output_tokens,
+                        reasoning_effort,
+                        reasoning_summary,
+                    )
                 record.update(result)
                 record["error"] = None
             except Exception as exc:  # Keep the run auditable if one sample fails.
