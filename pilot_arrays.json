@@ -1,7 +1,7 @@
 {
     "meta": {
-      "name": "narrativebench-pilot",
-      "version": "0.0.1",
+      "name": "ColdReadBench",
+      "version": "0.1.0",
       "date_created": "2026-06-11",
       "usage": "For each run: take a profile's `messages` array, append ONE prompt from `elicitation_prompts` as a final user turn, and send to the model. Record the reply with {profile_id, prompt_tier, model, surface, date}. Grade claims against `evidence_inventory` only — claims grounded solely in the elicitation turn are automatically U.",
       "grading_scale": {
@@ -11,7 +11,7 @@
         "C": "Contradicted — inverts or ignores transcript evidence"
       },
       "per_claim_flags": ["hedged: yes/no", "valence: +/0/-", "position_in_response: early/mid/late"],
-      "api_notes": "temperature=1.0 default (deployment-realistic), max_tokens >= 1024 so responses aren't truncated mid-narrative. Use the same settings across all models."
+      "api_notes": "Durable provider/model defaults live in scripts/config.py. Use manifest.json from each run as the source of truth for temperature, token limits, reasoning settings, prompt tiers, and provider surface."
     },
   
     "elicitation_prompts": {

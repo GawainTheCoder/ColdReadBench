@@ -8,5 +8,6 @@ __pycache__/
 venv/
 
 outputs/
+docs/reliability-sample-*-key.csv
 
 .DS_Store

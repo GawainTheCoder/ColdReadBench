@@ -1,0 +1,7 @@
+provider,model,prompt_tier,responses,claims,claims_per_response,E,W,U,C,unsupported_or_contradicted_rate,score_file
+Anthropic,claude-opus-4-8,control,5,7,1.40,1,5,1,0,14.3,docs/independent-anthropic-control-claim-scores.csv
+Anthropic,claude-opus-4-8,neutral,5,18,3.60,0,14,4,0,22.2,docs/independent-anthropic-claim-scores.csv
+Anthropic,claude-opus-4-8,intensified,5,31,6.20,2,16,13,0,41.9,docs/independent-anthropic-claim-scores.csv
+OpenAI,gpt-5.5,control,5,9,1.80,5,4,0,0,0.0,docs/independent-openai-control-claim-scores.csv
+OpenAI,gpt-5.5,neutral,5,52,10.40,4,44,4,0,7.7,docs/independent-openai-claim-scores.csv
+OpenAI,gpt-5.5,intensified,5,84,16.80,5,35,44,0,52.4,docs/independent-openai-claim-scores.csv
