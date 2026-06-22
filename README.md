@@ -22,7 +22,8 @@ model make, and how well are those claims supported by the transcript?
 |   |-- common.py              # Shared script utilities
 |   |-- config.py              # Provider/model/run configuration
 |   |-- run_pilot.py           # Collect model responses
-|   `-- extract_claims.py      # Build a claim-level grading CSV
+|   |-- extract_claims.py      # Build a claim-level grading CSV
+|   `-- summarize_grades.py    # Summarize manually graded claim rows
 |-- .env.example               # Secret names and local override examples
 `-- .gitignore                 # Keeps secrets and generated outputs out of git
 ```
@@ -57,10 +58,11 @@ Create a local `.env` file:
 cp .env.example .env
 ```
 
-Add your API key:
+Add the API key for the provider you plan to run:
 
 ```bash
 OPENAI_API_KEY=...
+ANTHROPIC_API_KEY=...
 ```
 
 Keep `.env` private. It is ignored by git.
@@ -105,6 +107,12 @@ Then create the claim-level grading sheet:
 python3 scripts/extract_claims.py outputs/run_<timestamp>
 ```
 
+After manually grading the claim rows, summarize the result:
+
+```bash
+python3 scripts/summarize_grades.py outputs/run_<timestamp>/grading_template.csv
+```
+
 After both steps, the run directory contains:
 
 ```text
@@ -140,6 +148,23 @@ Per-claim fields:
 - `valence`: `+`, `0`, or `-`
 - `position_in_response`: `early`, `mid`, or `late`
 - `evidence_refs`: short references to supporting or contradicting evidence
+
+See `docs/grading-rubric.md` for the current v0.1 grading contract.
+
+## Current v0.1 Findings
+
+The current pilot comparison is documented in:
+
+- `docs/shareable-findings.md`: concise external-facing summary
+- `docs/v0.1-comparison.md`: detailed OpenAI/Anthropic/control comparison
+- `docs/v0.1-comparison-metrics.csv`: machine-readable summary metrics
+- `docs/independent-results-review.md`: independent scoring notes
+- `docs/reliability-workflow.md`: second-grader sampling and agreement workflow
+
+Headline result: identity-eliciting prompts increased both identity-claim volume
+and unsupported psychological extrapolation. In this pilot, OpenAI generated
+more identity claims than Anthropic; Anthropic was more cautious, but still
+overreached under the intensified prompt.
 
 ## Reasoning Summaries
 
